@@ -38,6 +38,11 @@ npm run dev
 | Admin | admin@swiftroute.demo | Admin@123 |
 | Customer | customer@swiftroute.demo | Customer@123 |
 
+### Vercel deployment
+Vercel can serve the Express app from `src/app.js` without running `src/server.js`. The app therefore awaits a MongoDB connection before processing API requests, reusing the connection when the serverless instance stays warm.
+
+Set `MONGO_URI` and `JWT_SECRET` in the Vercel project's Environment Variables for every environment you deploy (Production, Preview, and/or Development), then redeploy. In MongoDB Atlas, make sure the database user credentials are valid and the cluster's Network Access rules allow connections from Vercel. Do not commit `.env`.
+
 ## Database design
 - **User:** `password` is hashed and `select: false`. `role` is never accepted from the client.
 - **Shipment:** `sender` and `receiver` are embedded so a booking keeps the details as they were. `history` is an embedded audit trail, read together with the shipment. `trackingId` is unique; `user` and `status` are indexed.

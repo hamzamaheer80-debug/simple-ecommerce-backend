@@ -2,10 +2,11 @@
 
 Run date: 2026-12-25. Command: `npm test`
 
-**48 requests, 48 passed, 0 failed.**
+**49 requests, 49 passed, 0 failed.**
 
 | Test case | Method | Endpoint | Expected | Got | Result |
 |---|---|---|---|---|---|
+| Reconnects before querying users | POST | `/api/auth/login` | 401 | 401 | Pass |
 | Register (role ignored) | POST | `/api/auth/register` | 201 | 201 | Pass |
 | Register duplicate email | POST | `/api/auth/register` | 400 | 400 | Pass |
 | Register missing fields | POST | `/api/auth/register` | 400 | 400 | Pass |

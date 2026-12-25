@@ -6,11 +6,12 @@ const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');
 
+const URI = process.env.TEST_MONGO_URI || 'mongodb://127.0.0.1:27017/swiftroute_test';
+process.env.MONGO_URI = URI;
 process.env.JWT_SECRET ||= 'test_secret';
 const app = require('../src/app');
 const User = require('../src/models/User');
 
-const URI = process.env.TEST_MONGO_URI || 'mongodb://127.0.0.1:27017/swiftroute_test';
 const rows = [];
 let server, base, admin, customer, other, riderId, ship, cancelShip;
 
@@ -51,6 +52,14 @@ before(async () => {
   await User.create({ name: 'Admin', email: 'admin@test.com', password: 'Admin@123', phone: '03000000001', role: 'admin' });
   server = app.listen(0);
   base = `http://127.0.0.1:${server.address().port}`;
+});
+
+test('connects to MongoDB before handling requests', async () => {
+  await mongoose.disconnect();
+  await api('Reconnects before querying users', 'POST', '/api/auth/login', 401, {
+    body: { email: 'missing@test.com', password: 'Secret123' },
+  });
+  assert.equal(mongoose.connection.readyState, 1);
 });
 
 after(async () => {
